@@ -1,4 +1,4 @@
-import TaskCard from './TaskCard.jsx';
+import TaskCard from '../tasks/TaskCard.jsx';
 import { KANBAN_COLUMNS } from '../../utils/constants.js';
 
 export default function KanbanBoard({ tasks = [], onStatusChange, onDelete }) {

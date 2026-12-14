@@ -1,4 +1,4 @@
-import { KANBAN_COLUMNS, PRIORITY_LABELS } from '../utils/constants.js';
+import { KANBAN_COLUMNS, PRIORITY_LABELS } from '../../utils/constants.js';
 
 const priorityStyles = {
   low: 'bg-green-100 text-green-800',
