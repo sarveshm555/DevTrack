@@ -1,12 +1,7 @@
-import { api } from './http.js';
+import { api, buildQueryString } from './http.js';
 
 export const taskApi = {
-  list: (params = {}) => {
-    const qs = new URLSearchParams(
-      Object.entries(params).filter(([, v]) => v !== undefined && v !== null && v !== '')
-    ).toString();
-    return api.get(qs ? `/api/tasks?${qs}` : '/api/tasks');
-  },
+  list: (params = {}) => api.get(`/api/tasks${buildQueryString(params)}`),
   get: (id) => api.get(`/api/tasks/${id}`),
   create: (data) => api.post('/api/tasks', data),
   update: (id, data) => api.put(`/api/tasks/${id}`, data),

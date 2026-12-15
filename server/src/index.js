@@ -1,21 +1,36 @@
-import dotenv from 'dotenv';
-import app from './app.js';
+import 'dotenv/config';
 import mongoose from 'mongoose';
-
-dotenv.config();
-
-const dbConnect = async () => {
-  await mongoose.connect(process.env.MONGO_URI);
-  console.log('MongoDB connected');
-};
+import app from './app.js';
+import dbConnect from './config/db.js';
 
 const PORT = process.env.PORT || 5000;
+let server;
 
-dbConnect().catch(err => {
-  console.error('MongoDB connection error:', err);
-  process.exit(1);
-});
+const startServer = async () => {
+  try {
+    await dbConnect();
+    server = app.listen(PORT, () => {
+      console.log(`Server running on port ${PORT}`);
+    });
+  } catch (err) {
+    console.error('Failed to start server:', err.message);
+    process.exit(1);
+  }
+};
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
-});
+const shutdown = async (signal) => {
+  console.log(`Received ${signal}. Shutting down gracefully...`);
+  if (server) {
+    server.close(async () => {
+      await mongoose.connection.close();
+      process.exit(0);
+    });
+  } else {
+    process.exit(0);
+  }
+};
+
+process.on('SIGINT', () => shutdown('SIGINT'));
+process.on('SIGTERM', () => shutdown('SIGTERM'));
+
+startServer();
